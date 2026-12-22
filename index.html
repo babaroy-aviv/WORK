@@ -29,7 +29,7 @@ button{cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid 
 label{display:block;font-size:14px;color:var(--mute)}input,textarea,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:16px}
 .sub{display:block;width:100%;text-align:right}.sh{display:flex;justify-content:space-between;gap:10px;font-size:18px}.q{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px;text-align:left}.sx{display:block;font-size:15px;margin-top:4px}.bar{display:block;position:relative;height:10px;border-radius:5px;background:var(--line);margin-top:10px}.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--brass);border-radius:5px}.bar u{position:absolute;inset-block:-4px;width:4px;background:var(--ink);border-radius:2px}.tp{display:grid;grid-template-columns:28px 1fr auto;gap:8px;width:100%;text-align:right;min-height:46px;align-items:center;border-bottom:1px solid var(--line)}.tp .mute{font-size:13px}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f .w2{grid-column:1/-1}
-.note{background:var(--yelbg);border-radius:12px;padding:12px 14px;margin:12px 0}.mute{color:var(--mute)}
+.note{background:var(--yelbg);border-radius:12px;padding:12px 14px;margin:12px 0}.mute{color:var(--mute)}.brief{margin-top:16px;line-height:1.55}.brief>b{display:block;font-size:1.2em}
 .tk{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border-bottom:1px solid var(--line);min-height:54px;width:100%}.tk button{min-height:44px}.tk .c{width:26px;height:26px;border:2px solid var(--mute);border-radius:50%;margin:auto;display:block}
 nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}nav button{flex:1;min-height:62px;font-weight:500;color:var(--mute)}nav button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--brass)}
 dialog{border:0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);width:100%;max-width:640px;margin:auto auto 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}dialog::backdrop{background:#0009}dialog h3{font-size:22px;margin-bottom:12px}dialog .btn{margin-top:10px}
@@ -42,17 +42,17 @@ const P=[[1,'08:15','09:00'],[2,'09:00','09:45'],[3,'10:05','10:45'],[4,'10:45',
 const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],LV={1:'🔴 היום',2:'🟡 השבוע',3:'⚪ כשיש זמן'};
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),D=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},he=s=>{const d=D(s);return d.getDate()+'.'+(d.getMonth()+1)};
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5),today=()=>iso(new Date());
-let S={fixed:[],changes:{},tasks:[],log:{},events:[],pending:{},plan:{},taught:{},exams:{},subj:[],pos:{}};
+let S={fixed:[],changes:{},tasks:[],log:{},events:[],pending:{},plan:{},taught:{},exams:{},subj:[],pos:{},bells:{},duty:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('work.v1')||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem('work.v1',JSON.stringify(S))}catch{alert('הטלפון לא נתן לשמור. כדאי לגבות.')}};
 let tab='day',day=today(),R=null;
 /* ---------- יום ---------- */
 const lesson=f=>f.type==='lesson';
 function dayList(dt){const w=D(dt).getDay(),ch=S.changes[dt]||[];
- const out=S.fixed.filter(f=>f.d===w).map(f=>({...f}));
+ const B=S.bells?.[dt]||{},out=S.fixed.filter(f=>f.d===w).map(f=>{const b=B[P.find(p=>p[1]===f.s)?.[0]];return b?{...f,s:b[0],e:b[1]}:{...f}});
  for(const c of ch){if(c.kind==='off'){out.filter(o=>o.id===c.fid).forEach(o=>o.off=1)}
   else{const hit=out.filter(o=>!o.chg&&mins(o.s)<mins(c.e)&&mins(c.s)<mins(o.e));hit.forEach(o=>{o.gone=1});out.push({...c,chg:1,was:hit.map(o=>o.what+(o.room?' ('+o.room+')':'')).join(', '),lost:hit.filter(lesson).map(o=>o.group)})}}
- for(const e of S.events.filter(e=>e.date===dt)){out.filter(o=>!o.chg&&mins(o.s)<mins(e.e)&&mins(e.s)<mins(o.e)).forEach(o=>o.gone=1);out.push({...e,ev:1})}
+ for(const e of S.events.filter(e=>e.date===dt)){out.filter(o=>!o.chg&&Math.min(mins(o.e),mins(e.e))-Math.max(mins(o.s),mins(e.s))>10).forEach(o=>o.gone=1);out.push({...e,ev:1})}
  return out.filter(o=>!o.gone).sort((a,b)=>mins(a.s)-mins(b.s)||mins(a.e)-mins(b.e))}
 const lvl=t=>{let l=t.lvl||3;if(t.due){const n=(D(t.due)-D(today()))/864e5;if(n<=1)l=1;else if(n<=7)l=Math.min(l,2)}return l};
 const open=()=>S.tasks.filter(t=>!t.done).sort((a,b)=>lvl(a)-lvl(b)||(a.due||'9').localeCompare(b.due||'9'));
@@ -60,6 +60,14 @@ const last=g=>(S.log[g]||[]).at(-1);
 /* מה מלמדים: פריטים שלא סומנו מתחלקים לשיעורים לפי הסדר. שיעור שנפל לא מקבל פריט, ולכן החומר נדחה לבד */
 function planFor(dt,g,id){const Q=S.plan[g]||[],k=dt+'|'+id;if(S.taught[k])return Q.find(q=>q.id===S.taught[k]);const used=new Set(Object.values(S.taught));let d=today();if(dt<d)return;
  for(let n=0;d<=dt&&n<200;n++,d=add(d,1))for(const x of dayList(d)){if(x.group!==g||x.off||x.chg||S.taught[d+'|'+x.id])continue;const it=Q.find(q=>q.on===d&&!used.has(q.id))||Q.find(q=>!q.on&&!used.has(q.id));if(it)used.add(it.id);if(d===dt&&x.id===id)return it}}
+const dutyT=(d,g)=>d==='me'?`<b>אתה מנהל תורן${g?', '+g:''}</b>`:d==='none'?'מנהל תורן: לא מופיע בקובץ':d?`מנהל תורן: לא אתה${d.length>2?`. כתוב: ${esc(d.slice(2))}`:''}`:'';
+/* שורת הסיכום: מה השתנה היום, במשפט אחד */
+const perAt=(dt,t)=>{const m=mins(t);let k=P.find(p=>(S.bells?.[dt]?.[p[0]]?.[0]||p[1])===t);k??=P.find(p=>mins(p[1])<=m&&m<mins(p[2]));return k?+k[0]:0};
+const runs=(dt,A,key)=>{const G=[];for(const x of A){const n=perAt(dt,x.s),g=G.at(-1);if(g&&n&&g.b===n-1&&key(g.x)===key(x)){g.b=n;g.e=x.e}else G.push({x,a:n,b:n,s:x.s,e:x.e})}return G};
+const pers=g=>!g.a?g.s:g.a===g.b?`שיעור ${g.a}`:`שיעורים ${g.a}–${g.b}`;
+function brief(dt){const ch=S.changes[dt]||[],du=S.duty?.[dt];if(!ch.length&&!du)return'';const L=dayList(dt),nw=runs(dt,L.filter(x=>x.chg),x=>x.what+'|'+(x.room||'')),F=S.fixed.filter(f=>f.d===D(dt).getDay()).sort((a,b)=>mins(a.s)-mins(b.s)),
+ out=runs(dt,F.filter(f=>ch.some(c=>c.kind==='off'?c.fid===f.id:mins(f.s)<mins(c.e)&&mins(c.s)<mins(f.e))),x=>x.what),st=L.find(x=>!x.off&&(x.chg||lesson(x)));
+ return`<div class="note brief">${nw.filter(g=>g.x.what!=='מנהל תורן').map(g=>`<b>${esc(g.x.what)}</b><div>${[g.x.room&&(/ספרי/.test(g.x.room)?'':'חדר ')+esc(g.x.room),pers(g),`<bdi>${g.s}–${g.e}</bdi>`].filter(Boolean).join(' · ')}</div>`).join('')}${out.length?`<div>${nw.length?'במקום':'בוטל'}: ${out.map(g=>`${esc(g.x.what)} (${pers(g)})`).join(', ')}</div>`:''}${du?`<div>${dutyT(du,nw.filter(g=>g.x.what==='מנהל תורן').map(pers).join(', '))}</div>`:''}<div>${st?`בכיתות מתחילים ב-${st.s}`:'אין היום שיעורים בכיתה'}</div></div>`}
 function vDay(){const L=dayList(day),isT=day===today(),n=new Date().getHours()*60+new Date().getMinutes(),live=L.filter(x=>!x.off);
  const cur=isT&&live.find(x=>mins(x.s)<=n&&n<mins(x.e)),nx=isT?live.find(x=>mins(x.s)>n):live[0],hero=nx||cur,nc=(S.changes[day]||[]).length,pd=S.pending[day]||[];
  let h=`<header class="board"><div><div class="days"><button data-a="day" data-n="-1" aria-label="היום הקודם">›</button><h1>${isT?'היום, ':''}יום ${DN[D(day).getDay()]}<small>${he(day)}${nc?` · ${nc===1?'שינוי אחד':nc+' שינויים'}`:''}</small></h1><button data-a="day" data-n="1" aria-label="היום הבא">‹</button></div>`;
@@ -67,6 +75,7 @@ function vDay(){const L=dayList(day),isT=day===today(),n=new Date().getHours()*6
  else if(S.fixed.length)h+=`<div class="now"><div class="big">${isT&&L.length?'היום נגמר':'אין שיעורים'}</div></div>`;
  h+='</div></header><main>';
  if(!S.fixed.length)return h+`<h2>טוענים את המערכת הקבועה</h2><p>בוחרים את הקובץ הפרטי WORK-my-data.json. הוא נשמר רק בטלפון הזה.</p><button class="btn" data-a="imp">טעינת הקובץ הפרטי</button></main>`;
+ h+=brief(day);
  h+=`<button class="btn" style="margin-top:16px" data-a="pick">קיבלתי מערכת חדשה</button>`;
  if(pd.length)h+=`<div class="note"><b>${pd.length===1?'דבר אחד ממתין':pd.length+' דברים ממתינים'} לבירור</b>${pd.map(p=>`<div style="margin-top:8px">${esc(p.s||'')} ${esc(p.what||p.ctx||'')} <div class="row" style="margin-top:6px">${p.fid?`<button class="btn alt sm" data-a="pdoff" data-i="${p.id}">בוטל</button><button class="btn alt sm" data-a="pdok" data-i="${p.id}">מתקיים</button>`:`<button class="btn alt sm" data-a="pdadd" data-i="${p.id}">זה אני, להוסיף</button><button class="btn alt sm" data-a="pdok" data-i="${p.id}">להתעלם</button>`}</div></div>`).join('')}</div>`;
  h+='<div style="margin-top:12px">';const T=open();let ti=0;
@@ -130,7 +139,7 @@ async function readFile(file){R={busy:1};render();const url=URL.createObjectURL(
   for(let i=1;i<=Math.min(doc.numPages,12);i++){const pg=await doc.getPage(i),b=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(2.4,1700/b.width)}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;
    await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
    const tc=await pg.getTextContent(),it=tc.items.filter(t=>t.str.trim()).map(t=>{const m=pdfjs.Util.transform(v.transform,t.transform),h=Math.hypot(m[2],m[3])||10,w=t.width*v.scale;return{str:t.str,x0:m[4],x1:m[4]+w,y:m[5]-h*.4,h}});
-   const L=lines(it);pages.push({c,L,all:L.map(l=>l.t).join('\n')});imgs.push(c)}
+   const L=lines(it);L.forEach(l=>{if(/^[^(]*\)[^()]*\(/.test(l.t))l.t=l.t.replace(/[()]/g,q=>q==='('?')':'(')});pages.push({c,L,all:L.map(l=>l.t).join('\n')});imgs.push(c)}
   let all=pages.map(p=>p.all).join('\n');
   if((rev(all).match(DAYW)||[]).length>(all.match(DAYW)||[]).length){pages.forEach(p=>{p.L.forEach(l=>{if(HE.test(l.t))l.t=rev(l.t).replace(/\d[\d.:/]*\d/g,rev)});p.all=p.L.map(l=>l.t).join('\n')});all=pages.map(p=>p.all).join('\n')}
   R={img:imgs.map(c=>c.toDataURL('image/jpeg',.7)),date:guess(file.name+' '+all.slice(0,1500)),state:HE.test(all)?'ok':'image',pages,cards:[],same:0,skip:0};finish()
@@ -140,26 +149,37 @@ function guess(s){const m=s.match(/(\d{1,2})[./_-](\d{1,2})[./_-](20)?(\d{2})(?!
 function lines(it){it.sort((a,b)=>a.y-b.y);const rows=[];for(const t of it){const r=rows.find(r=>Math.abs(r.y-t.y)<Math.min(r.h,t.h)*.45);r?r.q.push(t):rows.push({y:t.y,h:t.h,q:[t]})}
  const out=[];for(const r of rows){r.q.sort((a,b)=>b.x1-a.x1);let c=null;for(const t of r.q){const gap=c?c.x0-t.x1:1e9;
   if(c&&gap<t.h*.75){c.t+=(gap>t.h*.12||/\s$/.test(c.t)?' ':'')+t.str.trim();c.x0=Math.min(c.x0,t.x0);c.x1=Math.max(c.x1,t.x1)}else{c={t:t.str.trim(),x0:t.x0,x1:t.x1,y:t.y,h:t.h};out.push(c)}}}return out}
-const NAME=/(^|[^א-ת])[ולבמ]?רועי(?![א-ת])/,FULL=/רועי\s+אביב(?![א-ת])|(^|[^א-ת])אביב\s+רועי(?![א-ת])/,ROOM=/(^|[^א-ת\d])([א-טכ-ת]['׳]?\s?\d{1,2})(?![\d:])/,CLS=/(^|[^א-ת])(י[אב]?['׳"]?\s?\d)/g;
+const NAME=/(^|[^א-ת])[ולבמ]?רועי(?![א-ת])/,FULL=/רועי\s+אביב(?![א-ת])|(^|[^א-ת])אביב\s+רועי(?![א-ת])/,ROOM=/(^|[^א-ת\d])([א-ט]['׳]?\s?-?\s?\d{1,2})(?![\d:])/,CLS=/(^|[^א-ת])(י[אב]?['׳"]?\s?\d)/g;
+const DUTY=/(^|[^א-ת])[הל]?תורן(?![א-ת])|תורנית|תורנות/;
 const perOf=t=>{const m=t.match(/(\d{1,2}):(\d{2})/);if(m){const v=m[1]*60+ +m[2];return P.find(p=>Math.abs(mins(p[1])-v)<=10)?.[0]}const n=t.match(/^\s*(?:שיעור|שעה)?\s*(\d)\s*$/);return n&&+n[1]>=1&&+n[1]<=8?+n[1]:null};
-function axis(L,k){const o=k==='y'?'x0':'y',c=L.map(l=>({l,p:perOf(l.t)})).filter(z=>z.p);let best=[];for(const a of c){const g=c.filter(z=>Math.abs(z.l[o]-a.l[o])<a.l.h*(k==='y'?3:1));const u=new Map();g.forEach(z=>u.has(z.p)||u.set(z.p,z));if(u.size>best.length)best=[...u.values()]}return best.length>=3?best:[]}
-function finish(){if(R.state==='ok'&&R.pages){const w=D(R.date).getDay(),F=S.fixed.filter(f=>f.d===w),seen=new Set();R.cards=[];R.same=R.skip=0;let hits=0;
+const PNUM=/^\s*([1-8])\s*$/,T1=/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})?/,pad=t=>t.padStart(5,'0');
+/* שעות הצלצולים של אותו יום, כמו שהן מופיעות בקובץ */
+function bells(pages){const B={};for(const pg of pages)for(const z of pg.L){const m=z.t.match(PNUM);if(!m||B[m[1]])continue;const under=pg.L.filter(o=>o.y>z.y&&o.y-z.y<z.h*3&&Math.min(o.x1,z.x1+z.h*2)>Math.max(o.x0,z.x0-z.h*2)).sort((a,b)=>a.y-b.y);
+  const a=under.find(o=>T1.test(o.t));if(!a)continue;const t=a.t.match(T1),e=t[2]||under.find(o=>o.y>a.y&&/^\d{1,2}:\d{2}$/.test(o.t))?.t,p=P[m[1]-1];if(!e)continue;const v=[pad(t[1]),pad(e)];if(Math.abs(mins(v[0])-mins(p[1]))<=30&&mins(v[1])>mins(v[0])&&mins(v[1])-mins(v[0])<=60)B[m[1]]=v}
+ return B}
+function axis(L,k){if(k==='y'){const g=L.filter(l=>PNUM.test(l.t));if(g.length>=3)return g.map(l=>({l:{...l,y:l.y+l.h},p:+l.t}))}const o=k==='y'?'x0':'y',c=L.map(l=>({l,p:perOf(l.t)})).filter(z=>z.p);let best=[];for(const a of c){const g=c.filter(z=>Math.abs(z.l[o]-a.l[o])<a.l.h*(k==='y'?3:1));const u=new Map();g.forEach(z=>u.has(z.p)||u.set(z.p,z));if(u.size>best.length)best=[...u.values()]}return best.length>=3?best:[]}
+function finish(){if(R.state==='ok'&&R.pages){const w=D(R.date).getDay(),F=S.fixed.filter(f=>f.d===w),seen=new Set();R.cards=[];R.same=R.skip=0;R.duty='';let hits=0;
   for(const pg of R.pages){const oral=/בע["״']?פ|בעל[- ]פה|שפה דבורה|COBE/i.test(pg.all),ya=axis(pg.L,'y'),xa=axis(pg.L,'x');
    for(const l of pg.L){if(!NAME.test(l.t))continue;const full=FULL.test(l.t);if(oral&&!full){R.skip++;continue}
     if(/אביב/.test(l.t)&&!full&&!/רועי/.test(l.t))continue;hits++;
     const near=[l];let grow=1;while(grow&&near.length<7){grow=0;for(const o of pg.L){if(near.includes(o))continue;const ov=Math.min(o.x1,l.x1+l.h)-Math.max(o.x0,l.x0-l.h);if(ov>0&&near.some(n=>Math.abs(n.y-o.y)<=l.h*1.55)&&!perOf(o.t)&&!(NAME.test(o.t)&&o!==l)){near.push(o);grow=1}}}
     near.sort((a,b)=>a.y-b.y);const ctx=near.map(n=>n.t).join(' ');
-    const cx=(l.x0+l.x1)/2;let p=perOf((ctx.match(/שיעור\s*\d|\d{1,2}:\d{2}/)||[''])[0]);
+    const own=l.t.match(/שיעור(?:ים)?\s*([1-8])(?:\s*[-–]\s*([1-8])(?=\s*[-–:]))?/),lst=!!own,col=pg.L.filter(o=>o.y<l.y&&Math.min(o.x1,l.x1)>Math.max(o.x0,l.x0)).sort((a,b)=>b.y-a.y);
+    const cx=(l.x0+l.x1)/2;let p=lst?+own[1]:perOf((ctx.match(/שיעור\s*\d|\d{1,2}:\d{2}/)||[''])[0]);
     if(!p){const pick=(a,v,k)=>a.length&&a.map(z=>({p:z.p,d:Math.abs((k==='y'?z.l.y:(z.l.x0+z.l.x1)/2)-v)})).sort((q,r)=>q.d-r.d)[0].p;p=ya.length>=xa.length?pick(ya,l.y,'y'):pick(xa,cx,'x')}
-    const rm=(/ספרי[יה]ה/.test(ctx)?'ספרייה':(ctx.match(ROOM)||[])[2]||'').replace(/['׳\s]/g,''),cls=[...ctx.matchAll(CLS)].map(m=>m[2].replace(/['׳"\s]/g,'')).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
-    let what=ctx.replace(FULL,' ').replace(/[ולבמ]?רועי/g,' ').replace(/(?:חדר\s*)?([א-טכ-ת]['׳]?\s?\d{1,2})(?!\d)/g,' ').replace(CLS,' ').replace(/שיעור\s*\d|\d{1,2}:\d{2}|[-–|,:·()]+/g,' ').replace(/\s+/g,' ').trim();
+    const hd=lst?col.find(o=>/חדר|ספרי/.test(o.t)):null,src=hd?hd.t:ctx,rm=(/ספרי[יה]ה/.test(src)?'ספרייה':(src.match(ROOM)||[])[2]||'').replace(/['׳\s-]/g,''),cls=[...ctx.matchAll(CLS)].map(m=>m[2].replace(/['׳"\s]/g,'')).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
+    const watch=/משגיח|השגחה/.test(lst?col.slice(0,9).map(o=>o.t).join(' '):ctx),ttl=lst?[...pg.L].filter(o=>o.y<l.y&&/[א-ת]{3}/.test(o.t)&&!/^יום /.test(o.t)).sort((a,b)=>b.h-a.h)[0]:null;
+    let what=(lst?(ttl&&ttl.h>l.h*1.15?ttl.t:''):ctx.replace(/משגיח(?:ה|ים|ות)?\s*:?/g,' ').replace(/([-–]|:)\s*[א-ת]+(?=\s*\()/g,' ')).replace(/\(\s*\)/g,' ').replace(FULL,' ').replace(/[ולבמ]?רועי/g,' ').replace(/(?:חדר\s*)?([א-טכ-ת]['׳]?\s?\d{1,2})(?!\d)/g,' ').replace(CLS,' ').replace(/שיעור\s*\d|\d{1,2}:\d{2}|[-–|,:·()]+/g,' ').replace(/\s+/g,' ').trim();
+    const up=col.find(o=>l.y-o.y<l.h*2.2),duty=DUTY.test(l.t)||up&&/תורנ?[ןית]*\s*[-–:]?\s*$/.test(up.t)&&DUTY.test(up.t);if(duty){what='מנהל תורן';R.duty='me'}
+    if(/מתכונת/.test(what))what=what.replace(/^מבחן\s+/,'');if(watch&&!duty)what=what.replace(/השגחה\s*:?/g,' ').trim(),what='השגחה'+(what?': '+what:'');
     const f=F.find(f=>P.find(q=>q[0]===p)?.[1]===f.s),key=p+rm+what;if(p&&seen.has(key))continue;seen.add(key);
     const kw=f&&(f.keys||[f.what]).some(k=>ctx.includes(k)),sameRoom=f&&rm&&f.room===rm;
-    if(f&&kw&&(sameRoom||!rm)){R.same++;f._s=1;continue}
+    if(f&&kw&&!duty&&(sameRoom||!rm)){R.same++;f._s=1;continue}
     if(f)f._s=1;const q=P.find(q=>q[0]===p);
-    R.cards.push({id:uid(),c:full&&p&&rm||p&&rm&&what?'g':'y',on:!!(p&&rm&&what),s:q?.[1]||'',e:q?.[2]||'',what:what||'',room:rm,cls,old:f,img:crop(pg.c,l,near)})}}
-  const got=R.cards.filter(c=>c.s).length+R.same;if(got)for(const f of F.filter(f=>lesson(f)&&!f._s))R.cards.push({id:uid(),c:'w',fid:f.id,s:f.s,e:f.e,what:f.what,room:f.room,cls:f.cls,ans:''});
-  F.forEach(f=>delete f._s);R.hits=hits;R.cards.sort((a,b)=>(a.s||'99').localeCompare(b.s||'99'))}render();scrollTo(0,0)}
+    R.cards.push({id:uid(),c:full&&p&&rm||p&&rm&&what||p&&duty?'g':'y',on:!!(p&&what&&(rm||duty)),s:q?.[1]||'',e:q?.[2]||'',what:what||'',room:duty?((l.t.match(ROOM)||[])[2]||'').replace(/['׳\s-]/g,''):rm,cls:duty?'':cls,old:f,img:crop(pg.c,l,near)})}}
+  if(!R.duty){const n=R.pages.flatMap(g=>g.L).filter(l=>DUTY.test(l.t)).map(l=>l.t.replace(/^.*?תורנ?[ןיתו]*\s*[-–:]?\s*/,'').replace(/\(.*/,'').trim()).filter(t=>t&&t.length<25);R.duty=R.pages.some(g=>DUTY.test(g.all))?'x:'+[...new Set(n)].join(', '):'none'}
+  const got=R.cards.filter(c=>c.s).length+R.same;if(got)for(const f of F.filter(f=>lesson(f)&&!f._s))R.cards.push({id:uid(),c:'w',fid:f.id,s:f.s,e:f.e,what:f.what,room:f.room,cls:f.cls,ans:'off'});
+  F.forEach(f=>delete f._s);R.hits=hits;R.bells=bells(R.pages);R.odd=Object.entries(R.bells).filter(([k,v])=>v[0]!==P[k-1][1]||v[1]!==P[k-1][2]);R.cards.sort((a,b)=>(a.s||'99').localeCompare(b.s||'99'))}render();scrollTo(0,0)}
 function crop(c,l,near){const w=Math.min(c.width,Math.max(520,(l.x1-l.x0)*2.6)),y0=Math.min(...near.map(n=>n.y))-l.h*2,y1=Math.max(...near.map(n=>n.y))+l.h*2,h=Math.min(c.height,Math.max(y1-y0,150)),x=Math.max(0,Math.min(c.width-w,(l.x0+l.x1)/2-w/2)),y=Math.max(0,Math.min(c.height-h,(y0+y1)/2-h/2)),o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.drawImage(c,x,y,w,h,0,0,w,h);g.strokeStyle='#b23a22';g.lineWidth=4;g.strokeRect(l.x0-x-6,l.y-y-l.h*.66,l.x1-l.x0+12,l.h*1.32);return o.toDataURL('image/jpeg',.8)}
 /* ---------- אישור ---------- */
 const flds=c=>`<div class="f"><div class="w2"><label for="w${c.id}">מה</label><input id="w${c.id}" data-f="what" data-i="${c.id}" value="${esc(c.what)}"></div><div><label for="p${c.id}">מתי</label><select id="p${c.id}" data-f="s" data-i="${c.id}"><option value="">לבחור שעה</option>${P.map(p=>`<option value="${p[1]}" ${p[1]===c.s?'selected':''}>${p[1]} (שיעור ${p[0]})</option>`).join('')}</select></div><div><label for="r${c.id}">חדר</label><input id="r${c.id}" data-f="room" data-i="${c.id}" value="${esc(c.room)}"></div></div>`;
@@ -170,8 +190,11 @@ function vRev(){let h=`<header class="board"><div><h1 style="font-size:28px">מ�
  if(R.state==='image')h+='<div class="note">הקובץ הוא תמונה, ולכן אי אפשר לחפש בו את השם. אפשר לראות אותו למטה ולהוסיף שינויים ביד.</div>';
  else if(!R.hits)h+='<div class="note"><b>לא מצאתי את "רועי" בקובץ.</b> לא שיניתי כלום. כדאי לבדוק למטה בעיניים.</div>';
  else h+=`<p class="mute">${R.same?`${R.same} ללא שינוי. `:''}${R.skip?`דילגתי על ${R.skip} ברשימות של בחינות בעל פה. `:''}</p>`;
+ if(R.duty)h+=`<div class="note">${dutyT(R.duty)}</div>`;
+ if(R.odd?.length)h+=`<div class="note"><b>הצלצולים שונים היום:</b> ${R.odd.map(([k,v])=>`שיעור ${k}: ${v[0]}–${v[1]}`).join(', ')}</div>`;
+ if(R.hits)h+=`<button class="btn ${R.only?'':'alt'}" data-a="only">${R.only?'✓ ':''}היום רק מה שבקובץ, לבטל את כל השאר</button>`;
  for(const c of R.cards){if(c.no)continue;
-  if(c.c==='w')h+=`<div class="card w"><span class="tag">⚪ לא מופיע בקובץ</span><h3 style="font-size:20px;margin:4px 0">${c.s} · ${esc(c.what)}${c.cls?' · '+esc(c.cls):''}</h3><div class="row"><button class="btn sm ${c.ans==='off'?'':'alt'}" data-a="ans" data-v="off" data-i="${c.id}">בוטל</button><button class="btn sm ${c.ans==='ok'?'':'alt'}" data-a="ans" data-v="ok" data-i="${c.id}">מתקיים</button><button class="btn sm ${c.ans==='ask'?'':'alt'}" data-a="ans" data-v="ask" data-i="${c.id}">לברר</button></div></div>`;
+  if(c.c==='w')h+=`<div class="card w"><span class="tag">${c.ans==='off'?'🔴 לא מופיע בקובץ, ולכן סומן כבוטל':'⚪ לא מופיע בקובץ'}</span><h3 style="font-size:20px;margin:4px 0">${c.s} · ${esc(c.what)}${c.cls?' · '+esc(c.cls):''}</h3><div class="row"><button class="btn sm ${c.ans==='off'?'':'alt'}" data-a="ans" data-v="off" data-i="${c.id}">בוטל</button><button class="btn sm ${c.ans==='ok'?'':'alt'}" data-a="ans" data-v="ok" data-i="${c.id}">מתקיים</button><button class="btn sm ${c.ans==='ask'?'':'alt'}" data-a="ans" data-v="ask" data-i="${c.id}">לברר</button></div></div>`;
   else h+=`<div class="card ${c.on?'g':'y'}"><span class="tag">${c.on?'🟢 נכנס למערכת':'🟡 זה אתה?'}</span>${c.old?`<p class="mute" style="margin:2px 0">בקבוע: ${esc(c.old.what)}${c.old.room?', '+esc(c.old.room):''}</p>`:''}${c.img?`<img src="${c.img}" alt="הקטע מהקובץ שבו מופיע השם">`:''}${flds(c)}<div class="row" style="margin-top:10px">${c.on?'':`<button class="btn sm" data-a="me" data-i="${c.id}">כן, זה אני</button>`}<button class="btn alt sm" data-a="notme" data-i="${c.id}">לא, להתעלם</button></div></div>`}
  if(R.hits&&!R.cards.filter(c=>!c.no).length)h+='<div class="card g"><b>אין שינויים.</b> הולכים לפי המערכת הקבועה.</div>';
  h+=`<button class="btn alt" data-a="addc">הוספת שינוי ביד</button><button class="btn" style="margin-top:10px" data-a="ok">${on?`לאשר ${on===1?'שינוי אחד':on+' שינויים'}`:'סיום'}</button>${left?`<p class="mute">${left===1?'דבר אחד שלא סומן יישאר':left+' דברים שלא סומנו יישארו'} כממתין.</p>`:''}<button class="btn alt" style="margin-top:8px" data-a="cancel">ביטול</button>`;
@@ -186,8 +209,12 @@ const A={
  tab(b){tab=b.dataset.v;scrollTo(0,0)},day(b){day=add(day,+b.dataset.n)},pick(){$('#pick').click();return 1},imp(){$('#imp').click();return 1},cancel(){R=null},close(){$('#dlg').close();return 1},
  me(b){const c=I(b.dataset.i);if(!c.s||!c.what){alert('צריך לבחור שעה ולכתוב מה.');return 1}c.on=true},notme(b){I(b.dataset.i).no=1},ans(b){I(b.dataset.i).ans=b.dataset.v},
  addc(){R.cards.push({id:uid(),c:'y',on:false,s:'',e:'',what:'',room:''})},
- ok(){const dt=R.date,ch=(S.changes[dt]||[]).filter(c=>c.man);if(R.cards.some(c=>c.on&&!c.no&&(!c.s||!c.what))){alert('בכרטיס אחד חסרה שעה או כותרת.');return 1}
-  for(const c of R.cards){if(c.no)continue;if(c.c==='w'){if(c.ans==='off')ch.push({id:uid(),kind:'off',fid:c.fid})}else if(c.on)ch.push({id:c.id,kind:'new',s:c.s,e:c.e,what:c.what,room:c.room,cls:c.cls})}
+ only(){R.only=!R.only},
+ ok(){setTimeout(()=>scrollTo(0,0),0);const dt=R.date,bl=t=>{const p=P.find(p=>p[1]===t);return p&&R.bells?.[p[0]]},ch=(S.changes[dt]||[]).filter(c=>c.man);if(R.cards.some(c=>c.on&&!c.no&&(!c.s||!c.what))){alert('בכרטיס אחד חסרה שעה או כותרת.');return 1}
+  for(const c of R.cards){if(c.no)continue;if(c.c==='w'){if(c.ans==='off')ch.push({id:uid(),kind:'off',fid:c.fid})}else if(c.on)ch.push({id:c.id,kind:'new',s:bl(c.s)?.[0]||c.s,e:bl(c.s)?.[1]||c.e,what:c.what,room:c.room,cls:c.cls})}
+  if(R.only)for(const f of S.fixed.filter(f=>f.d===D(dt).getDay()))if(!ch.some(c=>c.fid===f.id))ch.push({id:uid(),kind:'off',fid:f.id});
+  if(R.duty)(S.duty??={})[dt]=R.duty;
+  if(R.bells&&Object.keys(R.bells).length)(S.bells??={})[dt]=R.bells;
   if(R.hits||ch.length){S.changes[dt]=ch;S.pending[dt]=R.cards.filter(c=>!c.no&&(c.c==='w'?!c.ans||c.ans==='ask':!c.on)).map(c=>({id:c.id,fid:c.fid,s:c.s,e:c.e,room:c.room,what:c.what||'שינוי לא ברור'}))}
   R=null;tab='day';day=dt;save()},
  pdok(b){S.pending[day]=S.pending[day].filter(p=>p.id!==b.dataset.i);save()},pdoff(b){const p=S.pending[day].find(p=>p.id===b.dataset.i);if(p.fid)(S.changes[day]??=[]).push({id:uid(),kind:'off',fid:p.fid});A.pdok(b)},
@@ -215,7 +242,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 document.addEventListener('input',e=>{const f=e.target.dataset.f,c=f&&I(e.target.dataset.i);if(c){c[f]=e.target.value.trim();if(f==='s')c.e=P.find(p=>p[1]===c.s)?.[2]||''}});
 document.addEventListener('change',e=>{if(e.target.id==='rd'&&e.target.value){R.date=e.target.value;finish()}});
 $('#pick').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)readFile(f)};
-$('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.patch){if(j.plan&&(!Object.keys(S.plan).length||confirm('להחליף גם את תוכנית הלימודים? הסימונים שלך יישארו. ביטול ישאיר את התוכנית הקיימת.')))Object.assign(S.plan,j.plan);if(j.exams)S.exams=j.exams;if(j.subj)S.subj=j.subj;for(const k in j.pos||{})S.pos[k]??=j.pos[k];save();tab=j.subj?'sub':'day';render();scrollTo(0,0);alert('העדכון נטען. המערכת, המשימות והסימונים שלך לא השתנו.');return}if(!Array.isArray(j.fixed))throw 0;if(S.fixed.length&&!confirm('הקובץ יחליף את כל מה ששמור באפליקציה. להמשיך?'))return;S=Object.assign({fixed:[],changes:{},tasks:[],log:{},events:[],pending:{},plan:{},taught:{},exams:{},subj:[],pos:{}},j);save();tab='day';render()}catch{alert('זה לא קובץ נתונים של WORK.')}};
+$('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.patch){if(j.plan&&(!Object.keys(S.plan).length||confirm('להחליף את תוכנית הלימודים של '+Object.keys(j.plan).join(', ')+'? הסימונים שלך יישארו. ביטול ישאיר את התוכנית הקיימת.')))Object.assign(S.plan,j.plan);if(j.exams)S.exams=j.exams;if(j.subj)S.subj=j.subj;if(j.events){const n=new Set([...j.events.map(e=>e.id),...(j.dropEvents||[])]);S.events=S.events.filter(e=>!n.has(e.id)).concat(j.events)}for(const t of j.tasks||[])if(!S.tasks.some(x=>x.id===t.id))S.tasks.push(t);for(const i of j.doneTasks||[])S.tasks.filter(t=>t.id===i).forEach(t=>t.done=1);for(const k in j.pos||{})S.pos[k]??=j.pos[k];save();tab=j.subj?'sub':'day';render();scrollTo(0,0);alert('העדכון נטען. המערכת הקבועה והסימונים שלך לא השתנו.');return}if(!Array.isArray(j.fixed))throw 0;if(S.fixed.length&&!confirm('הקובץ יחליף את כל מה ששמור באפליקציה. להמשיך?'))return;S=Object.assign({fixed:[],changes:{},tasks:[],log:{},events:[],pending:{},plan:{},taught:{},exams:{},subj:[],pos:{},bells:{},duty:{}},j);save();tab='day';render()}catch{alert('זה לא קובץ נתונים של WORK.')}};
 render();setInterval(()=>{if(!R&&tab==='day'&&!$('#dlg').open)render()},6e4);navigator.storage?.persist?.();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(location.search.includes('shared')){history.replaceState(0,'','./');caches.open('shared').then(async c=>{const r=await c.match('shared-file');if(r){await c.delete('shared-file');const b=await r.blob();readFile(new File([b],decodeURIComponent(r.headers.get('x-name')||'file.pdf'),{type:r.headers.get('content-type')}))}})}
