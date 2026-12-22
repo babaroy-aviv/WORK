@@ -1,0 +1,3 @@
+{"name":"WORK","short_name":"WORK","lang":"he","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#efe6d6","theme_color":"#23392f",
+"icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
+"share_target":{"action":"./share","method":"POST","enctype":"multipart/form-data","params":{"files":[{"name":"file","accept":["application/pdf",".pdf","image/*"]}]}}}

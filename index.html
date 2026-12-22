@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WORK</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#23392f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d6,#161d19);--card:light-dark(#fffaf0,#212b26);--ink:light-dark(#1f2723,#eee7d8);--mute:light-dark(#66675c,#a5aa9c);--line:light-dark(#d9ccb4,#35423b);
+--board:#23392f;--chalk:#f3efe2;--brass:#d0a54a;--red:light-dark(#b23a22,#f0866c);--redbg:light-dark(#fbe6de,#43261e);--ok:light-dark(#2d6a45,#86c79c);--yel:light-dark(#8a6100,#e6bf5c);--yelbg:light-dark(#faeec8,#3b3116)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif;padding-bottom:92px}
+h1,h2,h3,.big{font-family:"Frank Ruhl Libre",serif;line-height:1.15;margin:0}h2{font-size:23px;margin:26px 0 10px}
+main{max-width:640px;margin:0 auto;padding:0 16px}button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.board{background:var(--board);color:var(--chalk);padding:calc(16px + env(safe-area-inset-top)) 16px 20px}.board>div{max-width:640px;margin:0 auto}
+.days{display:flex;align-items:center;justify-content:space-between;gap:8px}.days button{min-width:44px;min-height:44px;font-size:24px;color:var(--chalk)}
+.days h1{font-size:24px;text-align:center}.days small{display:block;font:14px Heebo,sans-serif;opacity:.8}
+.now{margin-top:12px;border-top:1px solid #ffffff2b;padding-top:14px;display:flex;justify-content:space-between;gap:14px;align-items:flex-end}
+.now .big{font-size:30px;font-weight:900}.now .room{font:900 46px/1 "Frank Ruhl Libre",serif;color:var(--brass);text-align:left}.now p{margin:0;opacity:.85}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;border-radius:12px;background:var(--board);color:var(--chalk);font-weight:700;padding:10px 16px;text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.sm{min-height:44px;width:auto;padding:6px 14px;font-size:15px}.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+.sl{display:grid;grid-template-columns:54px 1fr auto;gap:12px;width:100%;text-align:right;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.sl .t{font-variant-numeric:tabular-nums;color:var(--mute);padding-top:1px}.sl b{display:block;font-weight:700}.sl .rm{font:700 22px/1.2 "Frank Ruhl Libre",serif}
+.sl small{display:block;color:var(--mute);font-size:14px}.sl.chg{background:var(--redbg);margin:0 -16px;padding:13px 16px;width:calc(100% + 32px)}.sl.chg .rm,.sl .was{color:var(--red)}
+.sl.off b{text-decoration:line-through;color:var(--mute)}.sl.past{opacity:.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.card.y{border-color:var(--yel)}.card.g{border-color:var(--ok)}
+.tag{font-size:14px;font-weight:700}.g .tag{color:var(--ok)}.y .tag{color:var(--yel)}.w .tag{color:var(--mute)}
+.card img{width:100%;border-radius:8px;display:block;margin:8px 0;border:1px solid var(--line);background:#fff}
+label{display:block;font-size:14px;color:var(--mute)}input,textarea,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:16px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f .w2{grid-column:1/-1}
+.note{background:var(--yelbg);border-radius:12px;padding:12px 14px;margin:12px 0}.mute{color:var(--mute)}
+.tk{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border-bottom:1px solid var(--line);min-height:54px;width:100%}.tk button{min-height:44px}.tk .c{width:26px;height:26px;border:2px solid var(--mute);border-radius:50%;margin:auto;display:block}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}nav button{flex:1;min-height:62px;font-weight:500;color:var(--mute)}nav button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--brass)}
+dialog{border:0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);width:100%;max-width:640px;margin:auto auto 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}dialog::backdrop{background:#0009}dialog h3{font-size:22px;margin-bottom:12px}dialog .btn{margin-top:10px}
+</style></head><body>
+<div id="app"></div><nav id="nav"></nav><dialog id="dlg"></dialog>
+<input type="file" id="pick" accept="application/pdf,.pdf,image/*" hidden><input type="file" id="imp" accept=".json,application/json" hidden>
+<script type="module">
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uid=()=>Math.random().toString(36).slice(2,9);
+const P=[[1,'08:15','09:00'],[2,'09:00','09:45'],[3,'10:05','10:45'],[4,'10:45','11:25'],[5,'11:45','12:25'],[6,'12:25','13:05'],[7,'13:20','13:50'],[8,'13:50','14:30']];
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],LV={1:'🔴 היום',2:'🟡 השבוע',3:'⚪ כשיש זמן'};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),D=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},he=s=>{const d=D(s);return d.getDate()+'.'+(d.getMonth()+1)};
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5),today=()=>iso(new Date());
+let S={fixed:[],changes:{},tasks:[],log:{},events:[],pending:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('work.v1')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('work.v1',JSON.stringify(S))}catch{alert('הטלפון לא נתן לשמור. כדאי לגבות.')}};
+let tab='day',day=today(),R=null;
+/* ---------- יום ---------- */
+const lesson=f=>f.type==='lesson';
+function dayList(dt){const w=D(dt).getDay(),ch=S.changes[dt]||[];
+ const out=S.fixed.filter(f=>f.d===w).map(f=>({...f}));
+ for(const c of ch){if(c.kind==='off'){out.filter(o=>o.id===c.fid).forEach(o=>o.off=1)}
+  else{const hit=out.filter(o=>!o.chg&&mins(o.s)<mins(c.e)&&mins(c.s)<mins(o.e));hit.forEach(o=>{o.gone=1});out.push({...c,chg:1,was:hit.map(o=>o.what+(o.room?' ('+o.room+')':'')).join(', '),lost:hit.filter(lesson).map(o=>o.group)})}}
+ for(const e of S.events.filter(e=>e.date===dt)){out.filter(o=>!o.chg&&mins(o.s)<mins(e.e)&&mins(e.s)<mins(o.e)).forEach(o=>o.gone=1);out.push({...e,ev:1})}
+ return out.filter(o=>!o.gone).sort((a,b)=>mins(a.s)-mins(b.s)||mins(a.e)-mins(b.e))}
+const lvl=t=>{let l=t.lvl||3;if(t.due){const n=(D(t.due)-D(today()))/864e5;if(n<=1)l=1;else if(n<=7)l=Math.min(l,2)}return l};
+const open=()=>S.tasks.filter(t=>!t.done).sort((a,b)=>lvl(a)-lvl(b)||(a.due||'9').localeCompare(b.due||'9'));
+const last=g=>(S.log[g]||[]).at(-1);
+function vDay(){const L=dayList(day),isT=day===today(),n=new Date().getHours()*60+new Date().getMinutes(),live=L.filter(x=>!x.off);
+ const cur=isT&&live.find(x=>mins(x.s)<=n&&n<mins(x.e)),nx=isT?live.find(x=>mins(x.s)>n):live[0],hero=nx||cur,nc=(S.changes[day]||[]).length,pd=S.pending[day]||[];
+ let h=`<header class="board"><div><div class="days"><button data-a="day" data-n="-1" aria-label="היום הקודם">›</button><h1>${isT?'היום, ':''}יום ${DN[D(day).getDay()]}<small>${he(day)}${nc?` · ${nc===1?'שינוי אחד':nc+' שינויים'}`:''}</small></h1><button data-a="day" data-n="1" aria-label="היום הבא">‹</button></div>`;
+ if(hero){const m=isT&&nx?mins(nx.s)-n:0;h+=`<div class="now"><div><p>${isT?(nx?(m<60?`עוד ${m} דק'`:`הבא, ב-${nx.s}`):'עכשיו'):`מתחילים ב-${hero.s}`}</p><div class="big">${esc(hero.what)}</div>${hero.cls?`<p>${esc(hero.cls)}</p>`:''}</div>${hero.room?`<div class="room">${esc(hero.room)}</div>`:''}</div>`}
+ else if(S.fixed.length)h+=`<div class="now"><div class="big">${isT&&L.length?'היום נגמר':'אין שיעורים'}</div></div>`;
+ h+='</div></header><main>';
+ if(!S.fixed.length)return h+`<h2>טוענים את המערכת הקבועה</h2><p>בוחרים את הקובץ הפרטי WORK-my-data.json. הוא נשמר רק בטלפון הזה.</p><button class="btn" data-a="imp">טעינת הקובץ הפרטי</button></main>`;
+ h+=`<button class="btn" style="margin-top:16px" data-a="pick">קיבלתי מערכת חדשה</button>`;
+ if(pd.length)h+=`<div class="note"><b>${pd.length===1?'דבר אחד ממתין':pd.length+' דברים ממתינים'} לבירור</b>${pd.map(p=>`<div style="margin-top:8px">${esc(p.s||'')} ${esc(p.what||p.ctx||'')} <div class="row" style="margin-top:6px">${p.fid?`<button class="btn alt sm" data-a="pdoff" data-i="${p.id}">בוטל</button><button class="btn alt sm" data-a="pdok" data-i="${p.id}">מתקיים</button>`:`<button class="btn alt sm" data-a="pdadd" data-i="${p.id}">זה אני, להוסיף</button><button class="btn alt sm" data-a="pdok" data-i="${p.id}">להתעלם</button>`}</div></div>`).join('')}</div>`;
+ h+='<div style="margin-top:12px">';const T=open();let ti=0;
+ for(const x of L){const g=x.group&&last(x.group),past=isT&&mins(x.e)<=n;let sub='';
+  if(x.off)sub='התפנה חלון'+(T[ti]?`. הצעה: ${esc(T[ti++].title)}`:'')+(x.group?'. החומר עובר לשיעור הבא':'');
+  else if(x.chg)sub=x.was?`<span class="was">במקום: ${esc(x.was)}</span>`:'<span class="was">חדש</span>';
+  else if(lesson(x))sub=g?`עצרנו: ${esc(g.text)}`:'';
+  else if(x.type==='role'&&!past){sub=T.slice(ti,ti+3).map(t=>LV[lvl(t)].slice(0,2)+' '+esc(t.title)).join('<br>');ti+=3}
+  h+=`<button class="sl ${x.off?'off':''} ${x.chg?'chg':''} ${past?'past':''}" data-a="slot" data-i="${esc(x.id)}"><span class="t">${x.s}</span><span><b>${esc(x.what)}${x.cls?' · '+esc(x.cls):''}</b><small>${sub}</small></span><span class="rm">${esc(x.room||'')}</span></button>`}
+ if(!L.length)h+='<p class="mute">אין שיעורים ביום הזה.</p>';
+ return h+`</div><div class="row" style="margin-top:14px"><button class="btn alt sm" data-a="manual">הוספת שינוי ביד</button>${nc?'<button class="btn alt sm" data-a="ics">השינויים ליומן</button>':''}</div></main>`}
+/* ---------- משימות ---------- */
+function vTasks(){const T=open();let h=`<header class="board"><div><h1 style="font-size:28px">משימות התפקיד</h1><p style="margin:4px 0 0;opacity:.85">${T.length?T.length+' פתוחות. מתחילים מלמעלה':'הכול סגור'}</p></div></header><main><button class="btn" style="margin-top:16px" data-a="task">משימה חדשה</button>`;
+ for(const l of [1,2,3]){const q=T.filter(t=>lvl(t)===l);if(q.length)h+=`<h2>${LV[l]}</h2>`+q.map(t=>`<div class="tk"><button data-a="done" data-i="${t.id}" aria-label="סימון כבוצע"><span class="c"></span></button><div><b>${esc(t.title)}</b>${t.due?`<small class="mute"> עד ${he(t.due)}</small>`:''}</div><button data-a="task" data-i="${t.id}" aria-label="עריכה">✎</button></div>`).join('')}
+ const dn=S.tasks.filter(t=>t.done).length;return h+(dn?`<p class="mute">${dn} בוצעו. <button data-a="clr" style="text-decoration:underline;min-height:44px">לנקות</button></p>`:'')+'</main>'}
+/* ---------- מערכת ---------- */
+function vFix(){let h='<header class="board"><div><h1 style="font-size:28px">המערכת הקבועה</h1><p style="margin:4px 0 0;opacity:.85">לחיצה על שורה פותחת עריכה</p></div></header><main>';
+ for(let d=0;d<6;d++){const q=S.fixed.filter(f=>f.d===d).sort((a,b)=>mins(a.s)-mins(b.s));if(q.length)h+=`<h2>יום ${DN[d]}</h2>`+q.map(f=>`<button class="sl" data-a="fix" data-i="${f.id}"><span class="t">${f.s}</span><span><b>${esc(f.what)}${f.cls?' · '+esc(f.cls):''}</b></span><span class="rm">${esc(f.room||'')}</span></button>`).join('')}
+ return h+'<h2>שמירה וגיבוי</h2><p class="mute">הכול נשמר רק בטלפון הזה. מחיקת נתוני הדפדפן מוחקת גם את זה, ולכן כדאי לגבות מדי פעם.</p><div class="row"><button class="btn alt" data-a="fix">הוספת שיעור קבוע</button><button class="btn alt" data-a="exp">גיבוי לקובץ</button><button class="btn alt" data-a="imp">טעינת קובץ</button></div></main>'}
+/* ---------- קריאת הקובץ ---------- */
+const HE=/[א-ת]/,rev=s=>[...s].reverse().join(''),DAYW=/שיעור|חדר|מתמטיקה|אנגלית|לשון|כיתה|תורן|השגחה|היסטוריה|מערכת|יום|תעבורה|ספרות/g;
+let pdfjs;
+async function readFile(file){R={busy:1};render();const url=URL.createObjectURL(file);
+ try{if(/^image/.test(file.type)){R={img:[url],date:guess(file.name),cards:[],same:0,skip:0,state:'image'};finish([]);return}
+  pdfjs??=await import('./pdf.js');pdfjs.GlobalWorkerOptions.workerSrc='./pdf.worker.js';
+  const doc=await pdfjs.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise,pages=[],imgs=[];let txt='';
+  for(let i=1;i<=Math.min(doc.numPages,12);i++){const pg=await doc.getPage(i),b=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(2.4,1700/b.width)}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;
+   await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+   const tc=await pg.getTextContent(),it=tc.items.filter(t=>t.str.trim()).map(t=>{const m=pdfjs.Util.transform(v.transform,t.transform),h=Math.hypot(m[2],m[3])||10,w=t.width*v.scale;return{str:t.str,x0:m[4],x1:m[4]+w,y:m[5]-h*.4,h}});
+   const L=lines(it);pages.push({c,L,all:L.map(l=>l.t).join('\n')});imgs.push(c)}
+  let all=pages.map(p=>p.all).join('\n');
+  if((rev(all).match(DAYW)||[]).length>(all.match(DAYW)||[]).length){pages.forEach(p=>{p.L.forEach(l=>{if(HE.test(l.t))l.t=rev(l.t).replace(/\d[\d.:/]*\d/g,rev)});p.all=p.L.map(l=>l.t).join('\n')});all=pages.map(p=>p.all).join('\n')}
+  R={img:imgs.map(c=>c.toDataURL('image/jpeg',.7)),date:guess(file.name+' '+all.slice(0,1500)),state:HE.test(all)?'ok':'image',pages,cards:[],same:0,skip:0};finish()
+ }catch(e){console.error(e);R={err:1};render()}finally{setTimeout(()=>URL.revokeObjectURL(url),6e4)}}
+function guess(s){const m=s.match(/(\d{1,2})[./_-](\d{1,2})[./_-](20)?(\d{2})(?!\d)/);if(m){const d=iso(new Date(2000+ +m[4],m[2]-1,+m[1],12));if(Math.abs(D(d)-new Date())<40*864e5)return d}
+ let d=new Date().getHours()>=14?add(today(),1):today();while(D(d).getDay()>4)d=add(d,1);return d}
+function lines(it){it.sort((a,b)=>a.y-b.y);const rows=[];for(const t of it){const r=rows.find(r=>Math.abs(r.y-t.y)<Math.min(r.h,t.h)*.45);r?r.q.push(t):rows.push({y:t.y,h:t.h,q:[t]})}
+ const out=[];for(const r of rows){r.q.sort((a,b)=>b.x1-a.x1);let c=null;for(const t of r.q){const gap=c?c.x0-t.x1:1e9;
+  if(c&&gap<t.h*.75){c.t+=(gap>t.h*.12||/\s$/.test(c.t)?' ':'')+t.str.trim();c.x0=Math.min(c.x0,t.x0);c.x1=Math.max(c.x1,t.x1)}else{c={t:t.str.trim(),x0:t.x0,x1:t.x1,y:t.y,h:t.h};out.push(c)}}}return out}
+const NAME=/(^|[^א-ת])[ולבמ]?רועי(?![א-ת])/,FULL=/רועי\s+אביב(?![א-ת])|(^|[^א-ת])אביב\s+רועי(?![א-ת])/,ROOM=/(^|[^א-ת\d])([א-טכ-ת]['׳]?\s?\d{1,2})(?![\d:])/,CLS=/(^|[^א-ת])(י[אב]?['׳"]?\s?\d)/g;
+const perOf=t=>{const m=t.match(/(\d{1,2}):(\d{2})/);if(m){const v=m[1]*60+ +m[2];return P.find(p=>Math.abs(mins(p[1])-v)<=10)?.[0]}const n=t.match(/^\s*(?:שיעור|שעה)?\s*(\d)\s*$/);return n&&+n[1]>=1&&+n[1]<=8?+n[1]:null};
+function axis(L,k){const o=k==='y'?'x0':'y',c=L.map(l=>({l,p:perOf(l.t)})).filter(z=>z.p);let best=[];for(const a of c){const g=c.filter(z=>Math.abs(z.l[o]-a.l[o])<a.l.h*(k==='y'?3:1));const u=new Map();g.forEach(z=>u.has(z.p)||u.set(z.p,z));if(u.size>best.length)best=[...u.values()]}return best.length>=3?best:[]}
+function finish(){if(R.state==='ok'&&R.pages){const w=D(R.date).getDay(),F=S.fixed.filter(f=>f.d===w),seen=new Set();R.cards=[];R.same=R.skip=0;let hits=0;
+  for(const pg of R.pages){const oral=/בע["״']?פ|בעל[- ]פה|שפה דבורה|COBE/i.test(pg.all),ya=axis(pg.L,'y'),xa=axis(pg.L,'x');
+   for(const l of pg.L){if(!NAME.test(l.t))continue;const full=FULL.test(l.t);if(oral&&!full){R.skip++;continue}
+    if(/אביב/.test(l.t)&&!full&&!/רועי/.test(l.t))continue;hits++;
+    const near=[l];let grow=1;while(grow&&near.length<7){grow=0;for(const o of pg.L){if(near.includes(o))continue;const ov=Math.min(o.x1,l.x1+l.h)-Math.max(o.x0,l.x0-l.h);if(ov>0&&near.some(n=>Math.abs(n.y-o.y)<=l.h*1.55)&&!perOf(o.t)&&!(NAME.test(o.t)&&o!==l)){near.push(o);grow=1}}}
+    near.sort((a,b)=>a.y-b.y);const ctx=near.map(n=>n.t).join(' ');
+    const cx=(l.x0+l.x1)/2;let p=perOf((ctx.match(/שיעור\s*\d|\d{1,2}:\d{2}/)||[''])[0]);
+    if(!p){const pick=(a,v,k)=>a.length&&a.map(z=>({p:z.p,d:Math.abs((k==='y'?z.l.y:(z.l.x0+z.l.x1)/2)-v)})).sort((q,r)=>q.d-r.d)[0].p;p=ya.length>=xa.length?pick(ya,l.y,'y'):pick(xa,cx,'x')}
+    const rm=(/ספרי[יה]ה/.test(ctx)?'ספרייה':(ctx.match(ROOM)||[])[2]||'').replace(/['׳\s]/g,''),cls=[...ctx.matchAll(CLS)].map(m=>m[2].replace(/['׳"\s]/g,'')).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
+    let what=ctx.replace(FULL,' ').replace(/[ולבמ]?רועי/g,' ').replace(/(?:חדר\s*)?([א-טכ-ת]['׳]?\s?\d{1,2})(?!\d)/g,' ').replace(CLS,' ').replace(/שיעור\s*\d|\d{1,2}:\d{2}|[-–|,:·()]+/g,' ').replace(/\s+/g,' ').trim();
+    const f=F.find(f=>P.find(q=>q[0]===p)?.[1]===f.s),key=p+rm+what;if(p&&seen.has(key))continue;seen.add(key);
+    const kw=f&&(f.keys||[f.what]).some(k=>ctx.includes(k)),sameRoom=f&&rm&&f.room===rm;
+    if(f&&kw&&(sameRoom||!rm)){R.same++;f._s=1;continue}
+    if(f)f._s=1;const q=P.find(q=>q[0]===p);
+    R.cards.push({id:uid(),c:full&&p&&rm||p&&rm&&what?'g':'y',on:!!(p&&rm&&what),s:q?.[1]||'',e:q?.[2]||'',what:what||'',room:rm,cls,old:f,img:crop(pg.c,l,near)})}}
+  const got=R.cards.filter(c=>c.s).length+R.same;if(got)for(const f of F.filter(f=>lesson(f)&&!f._s))R.cards.push({id:uid(),c:'w',fid:f.id,s:f.s,e:f.e,what:f.what,room:f.room,cls:f.cls,ans:''});
+  F.forEach(f=>delete f._s);R.hits=hits;R.cards.sort((a,b)=>(a.s||'99').localeCompare(b.s||'99'))}render();scrollTo(0,0)}
+function crop(c,l,near){const w=Math.min(c.width,Math.max(520,(l.x1-l.x0)*2.6)),y0=Math.min(...near.map(n=>n.y))-l.h*2,y1=Math.max(...near.map(n=>n.y))+l.h*2,h=Math.min(c.height,Math.max(y1-y0,150)),x=Math.max(0,Math.min(c.width-w,(l.x0+l.x1)/2-w/2)),y=Math.max(0,Math.min(c.height-h,(y0+y1)/2-h/2)),o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.drawImage(c,x,y,w,h,0,0,w,h);g.strokeStyle='#b23a22';g.lineWidth=4;g.strokeRect(l.x0-x-6,l.y-y-l.h*.66,l.x1-l.x0+12,l.h*1.32);return o.toDataURL('image/jpeg',.8)}
+/* ---------- אישור ---------- */
+const flds=c=>`<div class="f"><div class="w2"><label for="w${c.id}">מה</label><input id="w${c.id}" data-f="what" data-i="${c.id}" value="${esc(c.what)}"></div><div><label for="p${c.id}">מתי</label><select id="p${c.id}" data-f="s" data-i="${c.id}"><option value="">לבחור שעה</option>${P.map(p=>`<option value="${p[1]}" ${p[1]===c.s?'selected':''}>${p[1]} (שיעור ${p[0]})</option>`).join('')}</select></div><div><label for="r${c.id}">חדר</label><input id="r${c.id}" data-f="room" data-i="${c.id}" value="${esc(c.room)}"></div></div>`;
+function vRev(){let h=`<header class="board"><div><h1 style="font-size:28px">מה השתנה</h1>`;
+ if(R.busy)return h+'<p>קורא את הקובץ…</p></div></header>';if(R.err)return h+'</div></header><main><p>לא הצלחתי לפתוח את הקובץ. אפשר לנסות שוב, או להוסיף את השינוי ביד.</p><button class="btn" data-a="pick">לבחור קובץ אחר</button><button class="btn alt" style="margin-top:8px" data-a="cancel">חזרה</button></main>';
+ const on=R.cards.filter(c=>c.c!=='w'&&c.on).length+R.cards.filter(c=>c.ans==='off').length,left=R.cards.filter(c=>c.c==='w'?!c.ans:!c.on&&!c.no).length;
+ h+=`<p style="margin:4px 0 0;opacity:.85">יום ${DN[D(R.date).getDay()]}, ${he(R.date)}</p></div></header><main><div style="margin-top:14px"><label for="rd">המערכת היא ליום</label><input type="date" id="rd" value="${R.date}"></div>`;
+ if(R.state==='image')h+='<div class="note">הקובץ הוא תמונה, ולכן אי אפשר לחפש בו את השם. אפשר לראות אותו למטה ולהוסיף שינויים ביד.</div>';
+ else if(!R.hits)h+='<div class="note"><b>לא מצאתי את "רועי" בקובץ.</b> לא שיניתי כלום. כדאי לבדוק למטה בעיניים.</div>';
+ else h+=`<p class="mute">${R.same?`${R.same} ללא שינוי. `:''}${R.skip?`דילגתי על ${R.skip} ברשימות של בחינות בעל פה. `:''}</p>`;
+ for(const c of R.cards){if(c.no)continue;
+  if(c.c==='w')h+=`<div class="card w"><span class="tag">⚪ לא מופיע בקובץ</span><h3 style="font-size:20px;margin:4px 0">${c.s} · ${esc(c.what)}${c.cls?' · '+esc(c.cls):''}</h3><div class="row"><button class="btn sm ${c.ans==='off'?'':'alt'}" data-a="ans" data-v="off" data-i="${c.id}">בוטל</button><button class="btn sm ${c.ans==='ok'?'':'alt'}" data-a="ans" data-v="ok" data-i="${c.id}">מתקיים</button><button class="btn sm ${c.ans==='ask'?'':'alt'}" data-a="ans" data-v="ask" data-i="${c.id}">לברר</button></div></div>`;
+  else h+=`<div class="card ${c.on?'g':'y'}"><span class="tag">${c.on?'🟢 נכנס למערכת':'🟡 זה אתה?'}</span>${c.old?`<p class="mute" style="margin:2px 0">בקבוע: ${esc(c.old.what)}${c.old.room?', '+esc(c.old.room):''}</p>`:''}${c.img?`<img src="${c.img}" alt="הקטע מהקובץ שבו מופיע השם">`:''}${flds(c)}<div class="row" style="margin-top:10px">${c.on?'':`<button class="btn sm" data-a="me" data-i="${c.id}">כן, זה אני</button>`}<button class="btn alt sm" data-a="notme" data-i="${c.id}">לא, להתעלם</button></div></div>`}
+ if(R.hits&&!R.cards.filter(c=>!c.no).length)h+='<div class="card g"><b>אין שינויים.</b> הולכים לפי המערכת הקבועה.</div>';
+ h+=`<button class="btn alt" data-a="addc">הוספת שינוי ביד</button><button class="btn" style="margin-top:10px" data-a="ok">${on?`לאשר ${on===1?'שינוי אחד':on+' שינויים'}`:'סיום'}</button>${left?`<p class="mute">${left===1?'דבר אחד שלא סומן יישאר':left+' דברים שלא סומנו יישארו'} כממתין.</p>`:''}<button class="btn alt" style="margin-top:8px" data-a="cancel">ביטול</button>`;
+ if(R.img?.length)h+=`<h2>הקובץ המלא</h2>`+R.img.map((s,i)=>`<div class="card" style="overflow:auto;padding:6px"><img style="width:200%;max-width:none;margin:0" src="${s}" alt="עמוד ${i+1}"></div>`).join('');
+ return h+'</main>'}
+function render(){const v=R?vRev():tab==='day'?vDay():tab==='tasks'?vTasks():vFix();$('#app').innerHTML=v;$('#nav').hidden=!!R;$('#nav').style.display=R?'none':'';$('#nav').innerHTML=[['day','היום'],['tasks','משימות'],['fix','מערכת']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
+function dlg(h){$('#dlg').innerHTML=h+'<button class="btn alt" data-a="close">סגירה</button>';$('#dlg').open||$('#dlg').showModal()}
+const gcal=(dt,c)=>{const f=t=>dt.replace(/-/g,'')+'T'+t.replace(':','')+'00';return'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Jerusalem&text='+encodeURIComponent('🔴 '+c.what+(c.room?' ('+c.room+')':''))+'&dates='+f(c.s)+'/'+f(c.e)+'&location='+encodeURIComponent(c.room||'')+'&details='+encodeURIComponent('שינוי במערכת היומית')};
+function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+const I=i=>R?.cards.find(c=>c.id===i),val=i=>$('#'+i).value.trim();
+const A={
+ tab(b){tab=b.dataset.v;scrollTo(0,0)},day(b){day=add(day,+b.dataset.n)},pick(){$('#pick').click();return 1},imp(){$('#imp').click();return 1},cancel(){R=null},close(){$('#dlg').close();return 1},
+ me(b){const c=I(b.dataset.i);if(!c.s||!c.what){alert('צריך לבחור שעה ולכתוב מה.');return 1}c.on=true},notme(b){I(b.dataset.i).no=1},ans(b){I(b.dataset.i).ans=b.dataset.v},
+ addc(){R.cards.push({id:uid(),c:'y',on:false,s:'',e:'',what:'',room:''})},
+ ok(){const dt=R.date,ch=(S.changes[dt]||[]).filter(c=>c.man);if(R.cards.some(c=>c.on&&!c.no&&(!c.s||!c.what))){alert('בכרטיס אחד חסרה שעה או כותרת.');return 1}
+  for(const c of R.cards){if(c.no)continue;if(c.c==='w'){if(c.ans==='off')ch.push({id:uid(),kind:'off',fid:c.fid})}else if(c.on)ch.push({id:c.id,kind:'new',s:c.s,e:c.e,what:c.what,room:c.room,cls:c.cls})}
+  if(R.hits||ch.length){S.changes[dt]=ch;S.pending[dt]=R.cards.filter(c=>!c.no&&(c.c==='w'?!c.ans||c.ans==='ask':!c.on)).map(c=>({id:c.id,fid:c.fid,s:c.s,e:c.e,room:c.room,what:c.what||'שינוי לא ברור'}))}
+  R=null;tab='day';day=dt;save()},
+ pdok(b){S.pending[day]=S.pending[day].filter(p=>p.id!==b.dataset.i);save()},pdoff(b){const p=S.pending[day].find(p=>p.id===b.dataset.i);if(p.fid)(S.changes[day]??=[]).push({id:uid(),kind:'off',fid:p.fid});A.pdok(b)},
+ pdadd(b){const p=S.pending[day].find(p=>p.id===b.dataset.i);if(!p.s){alert('לא ידועה השעה. אפשר להוסיף את השינוי ביד, למטה.');return 1}(S.changes[day]??=[]).push({id:uid(),kind:'new',s:p.s,e:p.e,what:p.what,room:p.room});A.pdok(b)},
+ manual(){dlg(`<h3>שינוי ביום ${DN[D(day).getDay()]}, ${he(day)}</h3>${flds({id:'m',what:'',s:'',room:''})}<button class="btn" data-a="msave">לשמור</button>`);return 1},
+ msave(){const s=val('pm'),w=val('wm');if(!s||!w){alert('צריך לבחור שעה ולכתוב מה.');return 1}(S.changes[day]??=[]).push({id:uid(),man:1,kind:'new',s,e:P.find(p=>p[1]===s)[2],what:w,room:val('rm')});save();$('#dlg').close()},
+ slot(b){const x=dayList(day).find(x=>x.id===b.dataset.i);if(!x)return 1;const g=x.group,q=g?(S.log[g]||[]).slice(-3).reverse():[],c=(S.changes[day]||[]).find(c=>c.id===x.id||c.kind==='off'&&c.fid===x.id);
+  dlg(`<h3>${x.s}–${x.e} · ${esc(x.what)}</h3>${x.room?`<p>חדר ${esc(x.room)}</p>`:''}${x.chg&&x.was?`<p class="mute">במקום: ${esc(x.was)}</p>`:''}${g?`<label for="lg">איפה עצרנו היום?</label><textarea id="lg" rows="3">${esc(S.log[g]?.find(l=>l.date===day)?.text||'')}</textarea><button class="btn" data-a="log" data-g="${esc(g)}">לשמור</button>${q.length?'<p class="mute" style="margin-top:14px">'+q.map(l=>(l.date?he(l.date)+': ':'')+esc(l.text)).join('<br>')+'</p>':''}`:''}${x.chg?`<a class="btn" target="_blank" rel="noopener" href="${esc(gcal(day,x))}">להוסיף ליומן גוגל</a>`:''}${c?`<button class="btn alt" data-a="undo" data-i="${c.id}">לבטל את השינוי</button>`:!x.ev&&!x.chg?`<button class="btn alt" data-a="off" data-i="${x.id}">השיעור בוטל</button>`:''}`);return 1},
+ log(b){const g=b.dataset.g,t=val('lg'),a=(S.log[g]??=[]).filter(l=>l.date!==day);if(t)a.push({date:day,text:t});a.sort((p,q)=>(p.date||'').localeCompare(q.date||''));S.log[g]=a;save();$('#dlg').close()},
+ off(b){(S.changes[day]??=[]).push({id:uid(),man:1,kind:'off',fid:b.dataset.i});save();$('#dlg').close()},undo(b){S.changes[day]=S.changes[day].filter(c=>c.id!==b.dataset.i);save();$('#dlg').close()},
+ ics(){const z=dt=>new Date(dt).toISOString().replace(/[-:]|\.\d+/g,''),q=s=>String(s||'').replace(/[\\;,]/g,'\\$&').replace(/\n/g,' ');dl('WORK-'+day+'.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WORK//HE',...(S.changes[day]||[]).filter(c=>c.kind==='new').flatMap(c=>['BEGIN:VEVENT','UID:'+c.id+'@work','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(day+'T'+c.s),'DTEND:'+z(day+'T'+c.e),'SUMMARY:🔴 '+q(c.what)+(c.room?' ('+q(c.room)+')':''),'LOCATION:'+q(c.room),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:שינוי במערכת','TRIGGER:-PT10M','END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n'),'text/calendar');return 1},
+ task(b){const t=S.tasks.find(t=>t.id===b.dataset.i)||{};dlg(`<h3>${t.id?'עריכת משימה':'משימה חדשה'}</h3><label for="tt">מה</label><input id="tt" value="${esc(t.title||'')}"><div class="f" style="margin-top:8px"><div><label for="tl">חשיבות</label><select id="tl">${[1,2,3].map(l=>`<option value="${l}" ${l===(t.lvl||2)?'selected':''}>${LV[l]}</option>`).join('')}</select></div><div><label for="td">עד מתי</label><input type="date" id="td" value="${t.due||''}"></div></div><p class="mute">כשהמועד מתקרב, המשימה עולה לבד.</p><button class="btn" data-a="tsave" data-i="${t.id||''}">לשמור</button>${t.id?`<button class="btn alt" data-a="tdel" data-i="${t.id}">למחוק</button>`:''}`);return 1},
+ tsave(b){const n={title:val('tt'),lvl:+val('tl'),due:val('td')};if(!n.title)return 1;const t=S.tasks.find(t=>t.id===b.dataset.i);t?Object.assign(t,n):S.tasks.push({id:uid(),...n});save();$('#dlg').close()},
+ tdel(b){S.tasks=S.tasks.filter(t=>t.id!==b.dataset.i);save();$('#dlg').close()},done(b){S.tasks.find(t=>t.id===b.dataset.i).done=1;save()},clr(){S.tasks=S.tasks.filter(t=>!t.done);save()},
+ fix(b){const f=S.fixed.find(f=>f.id===b.dataset.i)||{d:0,s:'08:15',type:'lesson'};dlg(`<h3>שיעור קבוע</h3><label for="fw">מה</label><input id="fw" value="${esc(f.what||'')}"><div class="f" style="margin-top:8px"><div><label for="fc">כיתה</label><input id="fc" value="${esc(f.cls||'')}"></div><div><label for="fr">חדר</label><input id="fr" value="${esc(f.room||'')}"></div><div><label for="fd">יום</label><select id="fd">${DN.slice(0,6).map((d,i)=>`<option value="${i}" ${i===f.d?'selected':''}>${d}</option>`).join('')}</select></div><div><label for="fs">שעה</label><select id="fs">${[...P.map(p=>p[1]),...(P.some(p=>p[1]===f.s)?[]:[f.s])].map(s=>`<option ${s===f.s?'selected':''}>${s}</option>`).join('')}</select></div><div class="w2"><label for="ft">סוג</label><select id="ft">${[['lesson','שיעור'],['role','שעת תפקיד'],['other','אחר']].map(([k,t])=>`<option value="${k}" ${k===f.type?'selected':''}>${t}</option>`).join('')}</select></div></div><button class="btn" data-a="fsave" data-i="${f.id||''}">לשמור</button>${f.id?`<button class="btn alt" data-a="fdel" data-i="${f.id}">למחוק</button>`:''}`);return 1},
+ fsave(b){const s=val('fs'),o=S.fixed.find(f=>f.id===b.dataset.i),n={what:val('fw'),cls:val('fc'),room:val('fr'),d:+val('fd'),s,e:P.find(p=>p[1]===s)?.[2]||o.e,type:val('ft')};if(!n.what)return 1;if(n.type==='lesson'&&!o?.group)n.group=n.what+' '+n.cls;if(o&&o.what!==n.what)n.keys=[n.what];o?Object.assign(o,n):S.fixed.push({id:uid(),...n});save();$('#dlg').close()},
+ fdel(b){S.fixed=S.fixed.filter(f=>f.id!==b.dataset.i);save();$('#dlg').close()},exp(){dl('WORK-גיבוי-'+today()+'.json',JSON.stringify(S),'application/json');return 1}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!A[b.dataset.a](b))render()});
+document.addEventListener('input',e=>{const f=e.target.dataset.f,c=f&&I(e.target.dataset.i);if(c){c[f]=e.target.value.trim();if(f==='s')c.e=P.find(p=>p[1]===c.s)?.[2]||''}});
+document.addEventListener('change',e=>{if(e.target.id==='rd'&&e.target.value){R.date=e.target.value;finish()}});
+$('#pick').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)readFile(f)};
+$('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.fixed))throw 0;if(S.fixed.length&&!confirm('הקובץ יחליף את כל מה ששמור באפליקציה. להמשיך?'))return;S=Object.assign({fixed:[],changes:{},tasks:[],log:{},events:[],pending:{}},j);save();tab='day';render()}catch{alert('זה לא קובץ נתונים של WORK.')}};
+render();setInterval(()=>{if(!R&&tab==='day'&&!$('#dlg').open)render()},6e4);navigator.storage?.persist?.();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(location.search.includes('shared')){history.replaceState(0,'','./');caches.open('shared').then(async c=>{const r=await c.match('shared-file');if(r){await c.delete('shared-file');const b=await r.blob();readFile(new File([b],decodeURIComponent(r.headers.get('x-name')||'file.pdf'),{type:r.headers.get('content-type')}))}})}
+</script></body></html>
